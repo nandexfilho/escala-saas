@@ -2,16 +2,18 @@ import React from 'react';
 import { Target, TrendingUp, FileText, Globe, CheckCircle } from 'lucide-react';
 import { motion } from 'framer-motion';
 
-const DeliverableCard = ({ 
+interface DeliverableCardProps {
+    index: number;
+    title: string;
+    desc: string;
+    icon: any;
+}
+
+const DeliverableCard: React.FC<DeliverableCardProps> = ({ 
     index, 
     title, 
     desc, 
     icon: Icon 
-}: { 
-    index: number, 
-    title: string, 
-    desc: string, 
-    icon: any 
 }) => {
     return (
         <motion.div 

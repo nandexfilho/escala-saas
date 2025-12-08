@@ -1,15 +1,8 @@
 import { GoogleGenAI } from "@google/genai";
 
-// Ensure API key is available
-const API_KEY = process.env.API_KEY || '';
-
-const ai = new GoogleGenAI({ apiKey: API_KEY });
+const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
 
 export const generateSaaSAdvice = async (userQuestion: string): Promise<string> => {
-  if (!API_KEY) {
-    return "Demo Mode: API Key missing. Connect your API key to chat with the SaaS Expert AI.";
-  }
-
   try {
     const response = await ai.models.generateContent({
       model: 'gemini-2.5-flash',
